@@ -1,0 +1,17 @@
+
+--- Eval run at 2026-05-20 13:44:48 ---
+Samples: 5000
+Correct: 3700
+Accuracy: 0.7400
+Per-class results:
+yes: 393/500
+no: 317/500
+up: 408/500
+down: 308/500
+left: 369/500
+right: 435/500
+on: 395/500
+off: 316/500
+stop: 443/500
+go: 316/500
+

@@ -1,0 +1,46 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+
+# --- Virtual environment ---
+.venv/
+venv/
+env/
+
+# --- OS / Editor junk ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- Logs ---
+logs/
+*.log
+
+# --- Checkpoints / training artifacts ---
+runs/
+checkpoints/
+
+# --- Data (raw dataset is too big for GitHub) ---
+data/raw/
+data/processed/
+data/cache/
+
+# --- Audio temp files ---
+*.wav~
+*.tmp
+
+# --- Model outputs (WE KEEP models/model.pth) ---
+# Do NOT ignore the models folder
+# Only ignore temporary training artifacts
+models/*.tmp
+models/*.bak
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Misc ---
+*.cache
