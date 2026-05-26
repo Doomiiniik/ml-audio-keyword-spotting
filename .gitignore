@@ -24,10 +24,10 @@ logs/
 runs/
 checkpoints/
 
-# --- Data (raw dataset is too big for GitHub) ---
-data/raw/
-data/processed/
-data/cache/
+# --- Data ---
+data/
+
+
 
 # --- Audio temp files ---
 *.wav~

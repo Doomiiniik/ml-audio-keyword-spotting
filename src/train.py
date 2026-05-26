@@ -53,7 +53,7 @@ def train_model():
 
     print("Loading dataset...")
     train_dataset = SpeechCommandsDataset(
-        root_dir=os.path.join(os.path.dirname(__file__), "..", "data", "raw"),
+        root_dir=os.path.join(os.path.dirname(__file__), "..", "data", "train"),
         classes=CLASSES
     )
 
@@ -78,5 +78,7 @@ def train_model():
         print(f"Epoch {epoch+1}/{EPOCHS} | loss={train_loss:.4f} | acc={train_acc:.4f}")
 
     print("\nSaving model...")
-    torch.save(model.state_dict(), "model.pth")
-    print("Model saved as model.pth")
+    save_path = os.path.join(os.path.dirname(__file__), "..", "models", "model.pth")
+    os.makedirs(os.path.dirname(save_path), exist_ok=True)
+    torch.save(model.state_dict(), save_path)
+    print(f"Model saved to {save_path}")

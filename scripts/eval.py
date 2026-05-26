@@ -9,7 +9,7 @@ from src.features import load_audio, mel_spectrogram
 
 
 CLASSES = ["yes", "no", "up", "down", "left", "right", "on", "off", "stop", "go"]
-MAX_PER_CLASS = 500  # limit plików na klasę
+
 OUTPUT_DIR = "outputs"
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "eval_metrics.txt")
 
@@ -39,7 +39,6 @@ def predict(model, mel, device):
         pred_idx = probs.argmax(dim=1).item()
     return pred_idx
 
-
 def evaluate(model, raw_data_folder, device):
     total = 0
     correct = 0
@@ -53,8 +52,6 @@ def evaluate(model, raw_data_folder, device):
         print(f"Evaluating class: {cls}")
 
         wavs = [f for f in os.listdir(class_dir) if f.endswith(".wav")]
-        random.shuffle(wavs)
-        wavs = wavs[:MAX_PER_CLASS]
 
         class_total = 0
         class_correct = 0
@@ -74,6 +71,7 @@ def evaluate(model, raw_data_folder, device):
 
     acc = correct / total if total > 0 else 0
     return acc, correct, total, per_class_counts
+
 
 
 def ensure_output_dir():
